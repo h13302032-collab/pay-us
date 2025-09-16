@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر UC</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      font-family: "Cairo", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      width: 90%;
+      max-width: 1200px;
+    }
+
+    .card {
+      text-align: center;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,255,150,0.6);
+    }
+
+    .price {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      background: rgba(255,255,255,0.1);
+      padding: 8px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card img {
+        height: 160px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      .card img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery">
+    <div class="card" onclick="goPay('60 UC — 55 جنيه')">
+      <img src="https://ne.nl7za.com/wp-content/uploads/2023/11/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A-%D9%84%D8%B4%D8%AD%D9%86-%D8%B4%D8%AF%D8%A7%D8%AA-%D8%A8%D8%A8%D8%AC%D9%8A-2.jpg" alt="صورة 1">
+      <div class="price">60 UC — 55 جنيه</div>
+    </div>
+
+    <div class="card" onclick="goPay('325 UC — 255 جنيه')">
+      <img src="https://ne.nl7za.com/wp-content/uploads/2023/11/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A-%D9%84%D8%B4%D8%AD%D9%86-%D8%B4%D8%AF%D8%A7%D8%AA-%D8%A8%D8%A8%D8%AC%D9%8A-2.jpg" alt="صورة 2">
+      <div class="price">325 UC — 255 جنيه</div>
+    </div>
+
+    <div class="card" onclick="goPay('660 UC — 450 جنيه')">
+      <img src="https://ne.nl7za.com/wp-content/uploads/2023/11/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A-%D9%84%D8%B4%D8%AD%D9%86-%D8%B4%D8%AF%D8%A7%D8%AA-%D8%A8%D8%A8%D8%AC%D9%8A-2.jpg" alt="صورة 3">
+      <div class="price">660 UC — 450 جنيه</div>
+    </div>
+
+    <div class="card" onclick="goPay('1800 UC — 1100 جنيه')">
+      <img src="https://ne.nl7za.com/wp-content/uploads/2023/11/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A-%D9%84%D8%B4%D8%AD%D9%86-%D8%B4%D8%AF%D8%A7%D8%AA-%D8%A8%D8%A8%D8%AC%D9%8A-2.jpg" alt="صورة 4">
+      <div class="price">1800 UC — 1100 جنيه</div>
+    </div>
+
+    <div class="card" onclick="goPay('3850 UC — 2200 جنيه')">
+      <img src="https://ne.nl7za.com/wp-content/uploads/2023/11/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A-%D9%84%D8%B4%D8%AD%D9%86-%D8%B4%D8%AF%D8%A7%D8%AA-%D8%A8%D8%A8%D8%AC%D9%8A-2.jpg" alt="صورة 5">
+      <div class="price">3850 UC — 2200 جنيه</div>
+    </div>
+  </div>
+
+  <script>
+    function goPay(packageName) {
+      window.location.href = "pay.html?package=" + encodeURIComponent(packageName);
+    }
+  </script>
+</body>
+</html>
